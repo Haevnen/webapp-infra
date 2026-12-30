@@ -10,4 +10,4 @@ Argo CD can track this repository and apply the manifests when they change.
 
 ## An example of image update
 
-- [argocd-app](https://github.com/Haevnen/argocd-infra/tree/main/argocd-app-config/simple-gitops)
+- [argocd-app](https://github.com/Haevnen/argocd-infra/tree/main/argocd-app-config/01-simple-gitops)
