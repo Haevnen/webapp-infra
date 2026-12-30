@@ -4,6 +4,7 @@ metadata:
   labels:
     app: webapp
   name: webapp-deploy
+  namespace: dev
 spec:
   replicas: 2
   selector:

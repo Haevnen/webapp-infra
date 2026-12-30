@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: webapp
+  name: webapp-deploy
+  namespace: prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: webapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - image: haevnen/gitops-demo:2.0.0
+        name: gitops-demo
+        resources:
+          limits:
+            memory: "200Mi"
+            cpu: "150m"
+          requests:
+            memory: "100Mi"
+            cpu: "100m"
+        ports:
+          - containerPort: 80
+        envFrom:
+          - configMapRef:
+              name: app-env
+        command:
+          - sh
+          - -c
+          - "while true; do printenv; sleep 3; done;"
+status: {}
